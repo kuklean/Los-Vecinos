@@ -3,6 +3,7 @@ import { createReadStream } from 'node:fs';
 import { readFile, writeFile, rename, stat } from 'node:fs/promises';
 import { extname } from 'node:path';
 import { fetchRoster } from './acf.mjs';
+import { PUBLIC_FILES } from './public-files.mjs';
 
 const seed = new URL('../data/roster.seed.json', import.meta.url);
 const cache = new URL('../data/roster.local.json', import.meta.url);
@@ -10,8 +11,7 @@ const pendingFile = new URL('../data/roster.local.json.tmp', import.meta.url);
 const publicDir = new URL('../public/', import.meta.url);
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8', '.png': 'image/png' };
-const assets = new Set(['/index.html', '/style.css', '/app.mjs', '/config.mjs', '/state.mjs',
-  '/graphics.mjs', '/export.mjs', '/i18n.mjs', '/assets/los-vecinos.png']);
+const assets = new Set(PUBLIC_FILES.map((file) => '/' + file));
 const readJson = async (file) => JSON.parse(await readFile(file, 'utf8'));
 
 let roster = await readJson(cache).catch((error) => {

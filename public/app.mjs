@@ -1,5 +1,6 @@
 import { FORMATIONS, KITS, THEMES } from './config.mjs';
 import { dictionary } from './i18n.mjs';
+import { LIVE_ROSTER, requestRoster } from './roster.mjs';
 import { escape, fieldBase, fieldCoords, kitIcon, normalizedCoords, playerToken } from './graphics.mjs';
 import { exportLineup } from './export.mjs';
 import { changeFormation, freshBoard, loadState, placePlayer, removePlayer, removeUnavailable, saveState, snapshot } from './state.mjs';
@@ -120,6 +121,7 @@ function renderRoster() {
 function renderLanguage() {
   document.documentElement.lang = state.lang;
   document.querySelectorAll('[data-i18n]').forEach((element) => { element.textContent = t(element.dataset.i18n); });
+  $('refresh').querySelector('span').textContent = t(LIVE_ROSTER ? 'refresh' : 'checkRoster');
   document.querySelectorAll('[data-lang]').forEach((element) => element.setAttribute('aria-pressed', element.dataset.lang === state.lang));
   $('search').placeholder = t('search');
   $('template-name').placeholder = t('templateName');
@@ -369,24 +371,24 @@ $('remove-template').addEventListener('click', () => {
 
 async function getRoster(refresh = false) {
   $('refresh').disabled = true;
-  if (refresh) rosterMessage('waiting');
+  if (refresh) rosterMessage(LIVE_ROSTER ? 'waiting' : 'checkingRoster');
   try {
-    const response = await fetch(refresh ? '/api/roster/refresh' : '/api/roster', refresh
-      ? { method: 'POST', headers: { 'X-Lineup-Refresh': '1' } } : {});
+    const response = await requestRoster(refresh);
     if (response.status === 429) { rosterMessage('rate'); return; }
     if (!response.ok) throw new Error('HTTP ' + response.status);
     const result = await response.json();
+    const unchanged = result.updatedAt === updatedAt;
     updatedAt = result.updatedAt;
     numbered.clear();
     result.players.forEach((player) => numbered.set(player.id, player));
     if (!numbered.has(selectedId)) selectedId = null;
     removeUnavailable(state, result.players);
     loaded = true;
-    rosterMessage(refresh ? 'synced' : null);
+    rosterMessage(refresh ? (!LIVE_ROSTER && unchanged ? 'latestPublished' : 'synced') : null);
     update();
   } catch (error) {
     console.error(error);
-    rosterMessage(refresh ? 'syncError' : 'rosterError');
+    rosterMessage(refresh && LIVE_ROSTER ? 'syncError' : 'rosterError');
   } finally {
     $('refresh').disabled = false;
   }

@@ -1,5 +1,5 @@
 export const CLUB = 'Los Vecinos';
-export const LOGO = '/assets/los-vecinos.png';
+export const LOGO = new URL('./assets/los-vecinos.png', import.meta.url).href;
 export const FIELD = { width: 600, height: 850, left: 65, right: 535, top: 55, bottom: 785 };
 export const DEFAULT_FORMATION = '3-4-2-1';
 

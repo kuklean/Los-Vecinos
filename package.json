@@ -1,8 +1,8 @@
 {
   "name": "los-vecinos-lineup-builder",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },
-  "scripts": { "start": "node server/index.mjs", "test": "node --test" }
+  "scripts": { "start": "node server/index.mjs", "test": "node --test", "build:pages": "node scripts/build-pages.mjs" }
 }
