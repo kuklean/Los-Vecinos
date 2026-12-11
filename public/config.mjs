@@ -32,10 +32,10 @@ export const FORMATIONS = Object.fromEntries(Object.entries(lines).map(([name, r
 }));
 
 export const KITS = {
-  red: { fill: '#c52d39', trim: '#ffdc62', ink: '#ffdf69' },
-  yellow: { fill: '#f1c749', trim: '#a21e2c', ink: '#8b1724' },
-  black: { fill: '#191c20', trim: '#f2c84e', ink: '#ffe47e' },
-  white: { fill: '#f5f2e9', trim: '#121317', ink: '#131418' }
+  red: { fill: '#C8102E', trim: '#FFD700', ink: '#FFD700' },
+  yellow: { fill: '#FFD700', trim: '#C8102E', ink: '#C8102E' },
+  black: { fill: '#171717', trim: '#FFD700', ink: '#FFD700' },
+  white: { fill: '#FFFFFF', trim: '#171717', ink: '#171717' }
 };
 
 export const THEMES = {
