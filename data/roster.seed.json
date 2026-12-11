@@ -1,0 +1,137 @@
+{
+  "updatedAt": "2026-12-11T16:24:22.000Z",
+  "players": [
+    {
+      "id": "66517",
+      "nickname": "MaksDiscoteka",
+      "profile": "https://proclubs.ru/users/66517",
+      "position": "GK"
+    },
+    {
+      "id": "67363",
+      "nickname": "Molkov_A_C",
+      "profile": "https://proclubs.ru/users/67363",
+      "position": "RCB"
+    },
+    {
+      "id": "11864",
+      "nickname": "zzus1984",
+      "profile": "https://proclubs.ru/users/11864",
+      "position": "CB"
+    },
+    {
+      "id": "65984",
+      "nickname": "AlexHorekIV",
+      "profile": "https://proclubs.ru/users/65984",
+      "position": "LCB"
+    },
+    {
+      "id": "7128",
+      "nickname": "Slavian73RU",
+      "profile": "https://proclubs.ru/users/7128",
+      "position": "RCB"
+    },
+    {
+      "id": "8490",
+      "nickname": "Maldini74",
+      "profile": "https://proclubs.ru/users/8490",
+      "position": "CB"
+    },
+    {
+      "id": "67069",
+      "nickname": "Demon1303666",
+      "profile": "https://proclubs.ru/users/67069",
+      "position": "LB"
+    },
+    {
+      "id": "67971",
+      "nickname": "Khusein_313",
+      "profile": "https://proclubs.ru/users/67971",
+      "position": "RB"
+    },
+    {
+      "id": "67970",
+      "nickname": "Usopp_04_",
+      "profile": "https://proclubs.ru/users/67970",
+      "position": "RB"
+    },
+    {
+      "id": "66522",
+      "nickname": "KDV55555",
+      "profile": "https://proclubs.ru/users/66522",
+      "position": "RB"
+    },
+    {
+      "id": "67111",
+      "nickname": "a_daulet",
+      "profile": "https://proclubs.ru/users/67111",
+      "position": "CM"
+    },
+    {
+      "id": "66167",
+      "nickname": "Kanserva",
+      "profile": "https://proclubs.ru/users/66167",
+      "position": "LCM"
+    },
+    {
+      "id": "67163",
+      "nickname": "Novato_Leone",
+      "profile": "https://proclubs.ru/users/67163",
+      "position": "CM"
+    },
+    {
+      "id": "8844",
+      "nickname": "Graf_YM6",
+      "profile": "https://proclubs.ru/users/8844",
+      "position": "CM"
+    },
+    {
+      "id": "67279",
+      "nickname": "Iliyar_Uyghur",
+      "profile": "https://proclubs.ru/users/67279",
+      "position": "LM"
+    },
+    {
+      "id": "13148",
+      "nickname": "RoKosoff",
+      "profile": "https://proclubs.ru/users/13148",
+      "position": "RM"
+    },
+    {
+      "id": "66519",
+      "nickname": "Fedor211215",
+      "profile": "https://proclubs.ru/users/66519",
+      "position": "LM"
+    },
+    {
+      "id": "10878",
+      "nickname": "Traktor74ru",
+      "profile": "https://proclubs.ru/users/10878",
+      "position": "LAM"
+    },
+    {
+      "id": "67285",
+      "nickname": "kuklean",
+      "profile": "https://proclubs.ru/users/67285",
+      "position": "CAM"
+    },
+    {
+      "id": "68034",
+      "nickname": "Sam131313121",
+      "profile": "https://proclubs.ru/users/68034",
+      "position": "CAM"
+    },
+    {
+      "id": "66583",
+      "nickname": "Myskylus",
+      "profile": "https://proclubs.ru/users/66583",
+      "position": "CAM"
+    },
+    {
+      "id": "66237",
+      "nickname": "Mihagawa",
+      "profile": "https://proclubs.ru/users/66237",
+      "position": "ST"
+    }
+  ]
+}

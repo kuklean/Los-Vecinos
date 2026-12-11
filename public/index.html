@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Los Vecinos Lineup Builder</title>
+  <link rel="icon" href="/assets/los-vecinos.png">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="/assets/los-vecinos.png" width="47" height="47" alt="Емблема Los Vecinos">
+      <div><h1>Los Vecinos</h1><p data-i18n="workspace">Редактор стартового складу</p></div>
+    </div>
+    <div class="language" aria-label="Language">
+      <button type="button" data-lang="uk" aria-pressed="true">UA</button>
+      <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel settings" aria-labelledby="settings-title">
+      <h2 id="settings-title" data-i18n="settings">Налаштування</h2>
+      <div class="setup">
+        <label class="field-label" for="formation" data-i18n="formation"></label>
+        <select id="formation"></select>
+
+        <fieldset class="control-group">
+          <legend data-i18n="pitch"></legend>
+          <div class="themes" id="themes"></div>
+        </fieldset>
+
+        <fieldset class="control-group">
+          <legend data-i18n="outfield"></legend>
+          <div class="kits" id="kits"></div>
+        </fieldset>
+
+        <fieldset class="control-group keeper">
+          <legend data-i18n="keeper"></legend>
+          <div class="kits" id="keepers"></div>
+        </fieldset>
+      </div>
+      <div class="export-controls">
+        <label class="field-label" for="format" data-i18n="format"></label>
+        <select id="format"><option value="1350">1080 × 1350</option><option value="1920">1080 × 1920</option></select>
+        <button class="primary" id="export" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg>
+          <span data-i18n="export"></span>
+        </button>
+        <button class="clear" id="clear" type="button" data-i18n="clear"></button>
+        <p class="action-message" id="settings-message" aria-live="polite"></p>
+      </div>
+      <details class="templates">
+        <summary data-i18n="templates"></summary>
+        <form id="template-form">
+          <label class="sr-only" for="template-name" data-i18n="templateName"></label>
+          <input id="template-name" maxlength="50" required>
+          <button type="submit" class="subtle" data-i18n="save"></button>
+        </form>
+        <label class="sr-only" for="template-list" data-i18n="selectTemplate"></label>
+        <select id="template-list"></select>
+        <div class="template-actions">
+          <button type="button" class="subtle" id="load-template" data-i18n="load"></button>
+          <button type="button" class="subtle" id="remove-template" aria-label="Видалити шаблон">×</button>
+        </div>
+      </details>
+    </aside>
+
+    <section class="board" aria-labelledby="board-title">
+      <header class="board-head">
+        <div>
+          <h2 id="board-title">3-4-2-1</h2>
+          <span id="board-count"></span>
+        </div>
+        <button class="subtle choose-mobile" id="open-roster" type="button" data-i18n="openRoster"></button>
+      </header>
+      <div class="pitch-frame">
+        <svg id="pitch" viewBox="0 0 600 850" role="group" aria-labelledby="pitch-title">
+          <title id="pitch-title"></title>
+          <g id="pitch-base"></g>
+          <g id="pitch-players"></g>
+        </svg>
+      </div>
+      <div class="board-note">
+        <p id="board-note" aria-live="polite"></p>
+        <div id="player-actions" hidden>
+          <button class="subtle" id="remove-player" type="button" data-i18n="removePlayer"></button>
+          <button class="subtle icon" id="cancel-player" type="button">×</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel roster" id="roster" aria-labelledby="roster-title">
+      <header class="roster-head">
+        <div><h2 id="roster-title" data-i18n="roster"></h2><p id="roster-time"></p></div>
+        <span class="total" id="roster-count"></span>
+      </header>
+      <button class="sync subtle" id="refresh" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v5h-5m4.4-1A8 8 0 1 0 20 15"/></svg>
+        <span data-i18n="refresh"></span>
+      </button>
+      <p class="action-message" id="roster-message" aria-live="polite"></p>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="5.8"/><path d="m15.3 15.3 4.2 4.2"/></svg>
+        <span class="sr-only" data-i18n="search"></span>
+        <input type="search" id="search">
+      </label>
+      <div class="roster-list" id="roster-list"></div>
+    </aside>
+  </main>
+</body>
+</html>
