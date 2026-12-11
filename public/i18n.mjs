@@ -1,6 +1,6 @@
 const uk = {
   workspace: 'Редактор стартового складу', settings: 'Налаштування', formation: 'Формація', free: 'Довільна',
-  pitch: 'Оформлення поля', grass: 'Реалістичне', classic: 'Класичне', dark: 'Темне', tactics: 'Тактичне',
+  pitch: 'Оформлення поля', realistic: 'Реалістичне', stadium: 'Стадіонне', club: 'Клубне', tactical: 'Тактичне',
   outfield: 'Польові гравці', keeper: 'Воротар', red: 'Червона', yellow: 'Жовта', black: 'Чорна', white: 'Біла',
   export: 'Завантажити PNG', format: 'Розмір зображення', clear: 'Очистити поле', templates: 'Мої шаблони',
   templateName: 'Назва шаблону', save: 'Зберегти', load: 'Завантажити', removeTemplate: 'Видалити шаблон',
@@ -22,7 +22,7 @@ const uk = {
 };
 const ru = {
   workspace: 'Редактор стартового состава', settings: 'Настройки', formation: 'Схема', free: 'Свободная',
-  pitch: 'Оформление поля', grass: 'Реалистичное', classic: 'Классическое', dark: 'Тёмное', tactics: 'Тактическое',
+  pitch: 'Оформление поля', realistic: 'Реалистичное', stadium: 'Стадионное', club: 'Клубное', tactical: 'Тактическое',
   outfield: 'Полевые игроки', keeper: 'Вратарь', red: 'Красная', yellow: 'Жёлтая', black: 'Чёрная', white: 'Белая',
   export: 'Скачать PNG', format: 'Размер изображения', clear: 'Очистить поле', templates: 'Мои шаблоны',
   templateName: 'Название шаблона', save: 'Сохранить', load: 'Загрузить', removeTemplate: 'Удалить шаблон',

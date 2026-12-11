@@ -10,7 +10,7 @@ const cache = new URL('../data/roster.local.json', import.meta.url);
 const pendingFile = new URL('../data/roster.local.json.tmp', import.meta.url);
 const publicDir = new URL('../public/', import.meta.url);
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.mjs': 'text/javascript; charset=utf-8', '.png': 'image/png' };
+  '.mjs': 'text/javascript; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml' };
 const assets = new Set(PUBLIC_FILES.map((file) => '/' + file));
 const readJson = async (file) => JSON.parse(await readFile(file, 'utf8'));
 

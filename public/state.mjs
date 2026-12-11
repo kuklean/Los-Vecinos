@@ -4,10 +4,12 @@ const key = 'los-vecinos-lineup-v1';
 const validId = (id) => typeof id === 'string' && /^\d+$/.test(id);
 const normalized = (value) => typeof value === 'number' && value >= 0 && value <= 1;
 const member = (object, value) => Object.hasOwn(object, value);
+const previousThemes = { grass: 'realistic', classic: 'stadium', dark: 'club', tactics: 'tactical' };
 export const freshBoard = (formation) => (FORMATIONS[formation] ?? []).map((spot) => ({ ...spot }));
 
 function readLineup(value) {
   const formation = value?.formation === 'free' || member(FORMATIONS, value?.formation) ? value.formation : DEFAULT_FORMATION;
+  const theme = member(previousThemes, value?.theme) ? previousThemes[value.theme] : value?.theme;
   let spots = freshBoard(formation);
   if (Array.isArray(value?.spots)) {
     const seen = new Set();
@@ -28,7 +30,7 @@ function readLineup(value) {
   return { formation, spots,
     kit: member(KITS, value?.kit) ? value.kit : 'red',
     keeper: member(KITS, value?.keeper) ? value.keeper : 'black',
-    theme: member(THEMES, value?.theme) ? value.theme : 'grass' };
+    theme: member(THEMES, theme) ? theme : 'realistic' };
 }
 
 export function loadState() {

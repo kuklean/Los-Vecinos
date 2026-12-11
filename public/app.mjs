@@ -1,7 +1,7 @@
-import { FORMATIONS, KITS, THEMES } from './config.mjs';
+import { FIELD, FIELD_GUTTER, FORMATIONS, KITS, THEMES, pitchImageUrl } from './config.mjs';
 import { dictionary } from './i18n.mjs';
 import { LIVE_ROSTER, requestRoster } from './roster.mjs';
-import { escape, fieldBase, fieldCoords, kitIcon, normalizedCoords, playerToken } from './graphics.mjs';
+import { escape, fieldCoords, kitIcon, normalizedCoords, playerToken } from './graphics.mjs';
 import { exportLineup } from './export.mjs';
 import { changeFormation, freshBoard, loadState, placePlayer, removePlayer, removeUnavailable, saveState, snapshot } from './state.mjs';
 
@@ -9,6 +9,11 @@ const state = loadState();
 const $ = (id) => document.getElementById(id);
 const t = (key) => dictionary[state.lang][key];
 const pitch = $('pitch');
+const pitchBase = $('pitch-base');
+pitch.setAttribute('viewBox', [-FIELD_GUTTER, -FIELD_GUTTER,
+  FIELD.width + 2 * FIELD_GUTTER, FIELD.height + 2 * FIELD_GUTTER].join(' '));
+pitchBase.setAttribute('width', FIELD.width);
+pitchBase.setAttribute('height', FIELD.height);
 const rosterList = $('roster-list');
 const locale = () => state.lang === 'uk' ? 'uk-UA' : 'ru-RU';
 const formationName = () => state.formation === 'free' ? t('free') : state.formation;
@@ -22,7 +27,6 @@ let rosterStatus;
 let settingsStatus;
 let search = '';
 let loaded = false;
-let displayedTheme;
 
 function persist() {
   if (!saveState(state)) settingMessage('storageError');
@@ -44,7 +48,7 @@ function renderSettings() {
   $('formation').value = state.formation;
   $('themes').innerHTML = Object.keys(THEMES).map((theme) =>
     `<button type="button" class="theme" data-theme="${theme}" aria-pressed="${theme === state.theme}">
-      <span class="theme-preview ${theme}" aria-hidden="true"></span><span>${t(theme)}</span>
+      <img class="theme-preview" src="${escape(pitchImageUrl(theme))}" alt=""><span>${t(theme)}</span>
     </button>`).join('');
   for (const [element, name] of [['kits', 'kit'], ['keepers', 'keeper']]) {
     $(element).innerHTML = Object.keys(KITS).map((kit) =>
@@ -66,10 +70,8 @@ function renderBoard() {
   $('board-title').textContent = formationName();
   $('board-count').textContent = t('count') + ' · ' + count + (state.formation === 'free' ? '' : ' / 11');
   $('pitch-title').textContent = t('pitchName');
-  if (displayedTheme !== state.theme) {
-    $('pitch-base').innerHTML = fieldBase(state.theme);
-    displayedTheme = state.theme;
-  }
+  const artwork = pitchImageUrl(state.theme);
+  if (pitchBase.getAttribute('href') !== artwork) pitchBase.setAttribute('href', artwork);
   $('pitch-players').innerHTML = state.spots.map((spot) =>
     playerToken(spot, numbered.get(spot.id), state, true, selectedId !== null && spot.id === selectedId)).join('');
   $('board-note').textContent = selectedId

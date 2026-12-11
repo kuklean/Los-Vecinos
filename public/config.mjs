@@ -1,6 +1,8 @@
 export const CLUB = 'Los Vecinos';
 export const LOGO = new URL('./assets/los-vecinos.png', import.meta.url).href;
-export const FIELD = { width: 600, height: 850, left: 65, right: 535, top: 55, bottom: 785 };
+export const FIELD = { width: 740, height: 1110, left: 30, right: 710, top: 30, bottom: 1080 };
+// Room for shirts and nameplates when a player's center is on a touchline.
+export const FIELD_GUTTER = 32;
 export const DEFAULT_FORMATION = '3-4-2-1';
 
 const lines = {
@@ -37,8 +39,9 @@ export const KITS = {
 };
 
 export const THEMES = {
-  grass: { a: '#254735', b: '#102819', stripe: '#d4dab9', alpha: .084, line: '#d0e4cb', grain: true },
-  classic: { a: '#396d41', b: '#235339', stripe: '#9bd66f', alpha: .16, line: '#eff4d7' },
-  dark: { a: '#252c36', b: '#11161c', stripe: '#a6b6cf', alpha: .06, line: '#bfc8d5' },
-  tactics: { a: '#2a2a25', b: '#20211d', stripe: '#b0aa84', alpha: 0, line: '#c8b981', grid: true }
+  realistic: 'assets/pitches/realistic.svg',
+  stadium: 'assets/pitches/stadium.svg',
+  club: 'assets/pitches/club.svg',
+  tactical: 'assets/pitches/tactical.svg'
 };
+export const pitchImageUrl = (theme) => new URL(THEMES[theme], import.meta.url).href;

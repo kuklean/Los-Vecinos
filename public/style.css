@@ -49,15 +49,7 @@ select { min-height: 41px; width: 100%; padding: 0 9px; }
 }
 .theme:hover, .kit:hover, .subtle:hover, .clear:hover { border-color: #8b744b; }
 .theme[aria-pressed=true], .kit[aria-pressed=true] { border-color: var(--gold); background: #30291c; color: #ffe0a0; }
-.theme-preview { display: block; height: 27px; border-radius: 4px; overflow: hidden; position: relative; }
-.theme-preview::after {
-  content: ""; position: absolute; inset: 5px 9px; border: 1px solid #ffffff65;
-  background: linear-gradient(90deg, transparent 49%, #ffffff65 50%, transparent 51%), radial-gradient(circle at center, transparent 4px, #ffffff65 5px, transparent 6px);
-}
-.theme-preview.grass { background: repeating-linear-gradient(90deg, #325943 0 13px, #274d3b 13px 26px); }
-.theme-preview.classic { background: repeating-linear-gradient(90deg, #558756 0 13px, #3d723e 13px 26px); }
-.theme-preview.dark { background: repeating-linear-gradient(90deg, #323941 0 13px, #242930 13px 26px); }
-.theme-preview.tactics { background: repeating-linear-gradient(90deg, #3b382d 0 1px, #27271f 1px 6px); }
+.theme-preview { display: block; width: 100%; height: 70px; object-fit: contain; border-radius: 4px; background: #181b1c; }
 .kits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .kit { height: 40px; display: grid; place-items: center; padding: 4px; }
 .kit svg { display: block; width: 100%; max-width: 41px; height: 28px; }
@@ -79,7 +71,7 @@ button svg, .search svg { width: 17px; height: 17px; fill: none; stroke: current
 .board-head { display: flex; align-items: center; justify-content: space-between; margin: 0 0 12px; }
 .board h2 { color: #f2d08b; font-size: 28px; line-height: 1.13; }
 #board-count { color: var(--muted); font-size: 12px; }
-.pitch-frame { border: 1px solid #575b43; border-radius: 13px; overflow: hidden; background: #182b23; box-shadow: 0 14px 30px #0006; }
+.pitch-frame { border: 1px solid #575b43; border-radius: 13px; overflow: hidden; background: #181b1c; box-shadow: 0 14px 30px #0006; }
 #pitch { display: block; width: 100%; height: auto; user-select: none; }
 .token { cursor: grab; touch-action: none; }
 .token:active { cursor: grabbing; }

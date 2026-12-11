@@ -1,9 +1,9 @@
-import { FIELD, KITS, THEMES } from './config.mjs';
+import { FIELD, KITS } from './config.mjs';
 
 export const escape = (value) => String(value).replace(/[&<>"']/g, (char) =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const clamp = (value) => Math.max(0, Math.min(1, value));
-const { width, height, left, right, top, bottom } = FIELD;
+const { left, right, top, bottom } = FIELD;
 export const fieldCoords = ({ x, y }) => [left + x * (right - left), top + y * (bottom - top)];
 export const normalizedCoords = ({ x, y }) => ({ x: clamp((x - left) / (right - left)), y: clamp((y - top) / (bottom - top)) });
 const measure = document.createElement('canvas').getContext('2d');
@@ -18,30 +18,6 @@ export function shirt(kit, number = '') {
 
 export function kitIcon(kit) {
   return `<svg viewBox="-48 -30 96 66" aria-hidden="true">${shirt(kit)}</svg>`;
-}
-
-export function fieldBase(theme) {
-  const { a, b, stripe, alpha, line, grain, grid } = THEMES[theme];
-  const bands = Array.from({ length: 7 }, (_, i) => `<rect x="0" y="${i * 122}" width="600" height="61"/>`).join('');
-  const box = `<path d="M151 37v134h298V37 M224 37v53h152V37 M265 37V24h70v13 M240 171a76 76 0 0 0 120 0"/>
-  <circle cx="300" cy="136" r="2.6" fill="${line}" stroke="none"/>`;
-  return `<defs>
-    <linearGradient id="grass-tone" x2=".9" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>
-    <radialGradient id="light"><stop stop-color="#ffffff" stop-opacity=".075"/><stop offset="1" stop-color="#00120b" stop-opacity=".28"/></radialGradient>
-    ${grain ? '<filter id="turf-grain"><feTurbulence type="fractalNoise" baseFrequency=".72 .92" numOctaves="3" seed="27" stitchTiles="stitch"/></filter>' : ''}
-    ${grid ? `<pattern id="board-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" stroke="${stripe}" stroke-opacity=".20" fill="none"/></pattern>` : ''}
-  </defs>
-  <rect width="${width}" height="${height}" fill="url(#grass-tone)"/>
-  <g fill="${stripe}" opacity="${alpha}">${bands}</g>
-  <rect width="${width}" height="${height}" fill="url(#light)"/>
-  ${grain ? '<rect width="600" height="850" filter="url(#turf-grain)" opacity=".15"/>' : ''}
-  ${grid ? '<rect width="600" height="850" fill="url(#board-grid)"/>' : ''}
-  <g fill="none" stroke="${line}" stroke-opacity=".68" stroke-width="2.5">
-    <rect x="28" y="37" width="544" height="776"/>
-    <path d="M28 425h544 M28 50q13 0 13-13 M559 37q0 13 13 13 M28 800q13 0 13 13 M559 813q0-13 13-13"/>
-    <circle cx="300" cy="425" r="72"/><circle cx="300" cy="425" r="2.8" fill="${line}" stroke="none"/>
-    ${box}<g transform="translate(0 850) scale(1 -1)">${box}</g>
-  </g>`;
 }
 
 export function playerToken(spot, player, settings, editor = false, selected = false) {

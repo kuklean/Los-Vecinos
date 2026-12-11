@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="740" height="1110" viewBox="0 0 740 1110">
+<defs><radialGradient id="graphite" cx="50%" cy="42%" r="75%"><stop stop-color="#34373a"/><stop offset=".65" stop-color="#222528"/><stop offset="1" stop-color="#141618"/></radialGradient><pattern id="grain" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8 8 0" stroke="#ffffff" opacity=".027" stroke-width=".6"/></pattern></defs>
+<g id="pitch-background"><rect width="740" height="1110" fill="url(#graphite)"/><rect width="740" height="1110" fill="url(#grain)"/></g>
+<g id="pitch-markings" transform="translate(30 30)" fill="none" stroke="#d9b86a" stroke-width="2.1" stroke-opacity="0.84" stroke-linejoin="round">
+  <rect x="0" y="0" width="680" height="1050"/>
+  <path d="M0 525 H680"/>
+  <circle cx="340" cy="525" r="91.5"/>
+  <g id="top-half">
+    <path d="M138.4 0 V165 H541.6 V0 M248.4 0 V55 H431.6 V0"/>
+    <path d="M266.89 165 A91.5 91.5 0 0 0 413.11 165"/>
+    <path d="M10 0 A10 10 0 0 1 0 10 M670 0 A10 10 0 0 0 680 10"/>
+    <circle cx="340" cy="110" r="1.9" fill="#d9b86a" stroke="none"/>
+    <g id="goal-top" stroke="#e0c58a" stroke-opacity=".88">
+      <rect x="303.4" y="-20" width="73.2" height="20" rx="1" stroke-width="1.6"/>
+      <path d="M315.6 -20 V0 M327.8 -20 V0 M340 -20 V0 M352.2 -20 V0 M364.4 -20 V0 M303.4 -10 H376.6" stroke-width=".55" opacity=".55"/>
+    </g>
+  </g>
+  <use href="#top-half" xlink:href="#top-half" transform="translate(0 1050) scale(1 -1)"/>
+  <circle cx="340" cy="525" r="1.9" fill="#d9b86a" stroke="none"/>
+</g>
+</svg>
